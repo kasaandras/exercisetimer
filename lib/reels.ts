@@ -807,12 +807,179 @@ export const SERIES3_INTRO_EN: [number, string][] = [
 ]
 
 /**
+ * Novartis interview – practice (2026-12-04): Director, AI Enablement & Delivery Lead, Barcelona. His own answer
+ * scripts, word for word; [FILL: …] gaps are left exactly as he wrote them. Each question is two cards:
+ * the read-aloud script (question shown first, 3 s, then one sentence per line, timed at 140 words a minute; each
+ * [FILL] gets an 8 s slot, 4 s for the salary range), and a cue-words card (question + 3-5 bullets on the normal
+ * timer screen, at the target length) for practising without the script.
+ * NO SOUND on any of these cards: no get-ready, the block is quiet and quiet-ended, so planCues() schedules nothing.
+ */
+function silentReel(id: string, name: string, seconds: number, lines: [number, string][]): Program {
+  return {
+    id,
+    name,
+    prepSeconds: 0,
+    repeatRounds: 1,
+    rounds: [
+      {
+        name,
+        blocks: [
+          { id: `${id}-take`, name, seconds, kind: 'work', quiet: true, quietEnd: true, prompt: lines.map(([at, text]) => ({ at, text })) },
+        ],
+      },
+    ],
+  }
+}
+
+function cueWordsCard(id: string, name: string, seconds: number, question: string, bullets: string[]): Program {
+  return {
+    id,
+    name,
+    prepSeconds: 0,
+    repeatRounds: 1,
+    rounds: [
+      {
+        name,
+        blocks: [{ id: `${id}-take`, name, seconds, kind: 'work', quiet: true, quietEnd: true, note: question, points: bullets }],
+      },
+    ],
+  }
+}
+
+export const NOVARTIS_01_INTRO: [number, string][] = [
+  [0, "Q: Tell me about yourself."],
+  [3, "I'm András Kása."],
+  [4.3, "I'm a mathematician and computer scientist by training, with more than fifteen years in clinical statistical programming, on both the CRO and the sponsor side: Quintiles, Grünenthal, and since 2019 UCB, where I'm a Senior Principal Programmer here in Barcelona."],
+  [21.4, "I've worked across the whole clinical data flow, from raw data through SDTM and ADaM to submission, and I've led submissions to the FDA and PMDA."],
+  [32.6, "Right now I'm leading a Japanese paediatric submission."],
+  [36, "Over the last few years my focus has moved to building tools and getting them into production."],
+  [43.3, "I'm an SME in the development of our new Domino-based computing environment, Domino Delta."],
+  [49.3, "I built the PDF Bundler, the first Python application released there."],
+  [54, "Six to eight programming teams now use it, and it turns a day of Adobe work into a few hours."],
+  [62.6, "I also work on synthetic data, with an R package that generates thirty-five SDTM domains, and on an agentic framework for writing and checking specifications."],
+  [73.3, "I completed an MSc in AI and Machine Learning here in Barcelona, and I present at PHUSE regularly."],
+  [81, "In 2023 I received the Best Presenter award."],
+  [84.4, "What connects all of this is that I like to take a real pain point in clinical development and turn it into a validated, reliable tool that people actually use."],
+]
+
+export const NOVARTIS_02_WHY_ROLE: [number, string][] = [
+  [0, "Q: Why is this role interesting for you?"],
+  [3, "Three reasons."],
+  [3.9, "First, it's exactly where my last few years have been: making a Domino compute environment useful for real teams, and moving tools from prototype to validated production."],
+  [15.4, "Second, it's about enablement, not only building."],
+  [18.4, "The hardest part is never the model."],
+  [21.4, "It's adoption, validation and trust in a GxP setting, and that's what I enjoy solving."],
+  [27.9, "Third, I want a real mandate to build with a small group of motivated people and deliver AI solutions that are economical, reliable and respect privacy, for example developing without real patient data."],
+  [42, "Novartis has the scale and the Barcelona hub to do that properly, and I'd like to help shape it."],
+]
+
+export const NOVARTIS_03_WHY_MOVE: [number, string][] = [
+  [0, "Q: Why are you looking to move?"],
+  [3, "I've had good years at UCB and I've built things I'm proud of."],
+  [8.6, "But my work on tools and AI has grown faster than the formal mandate around it."],
+  [15.4, "I'm looking for a role where enabling AI and delivering it is the actual job, not something done alongside submissions."],
+  [24, "Novartis has made that a real function, and that's what attracts me."],
+]
+
+export const NOVARTIS_04_PRESSURE: [number, string][] = [
+  [0, "Q: Tell me about a time you had to handle a difficult situation."],
+  [3, "Situation: I led the US and Japanese PMDA submissions for an epilepsy compound, coordinating fifteen programmers, and we got dossier questions from the health authority with tight deadlines."],
+  [15, "[FILL: what made it hard, e.g. timeline, number of questions, unexpected requests]"],
+  [23, "Task: I was responsible for getting correct, consistent answers out on time without breaking what we had already submitted."],
+  [31.1, "Action: [FILL: e.g. how you triaged the questions, split work across the team, set up QC, communicated with statistics and regulatory]"],
+  [39.6, "Result: [FILL: e.g. delivered on time, accepted without further rounds]."],
+  [48.4, "What I took from it: under pressure, a clear structure and early QC save more time than working faster."],
+]
+
+export const NOVARTIS_05_PROBLEM: [number, string][] = [
+  [0, "Q: Give an example of a problem you solved."],
+  [3, "Situation: bundling large listing packages for submission in Adobe took about a full day and wasn't reliable."],
+  [10.3, "Task: replace it with something faster, in a validated environment, on a brand-new platform."],
+  [16.3, "Action: I built the PDF Bundler in Python as the first application released on Domino Delta and wrote the validation test scripts myself."],
+  [26.1, "To get adoption, [FILL: how you got teams to trust and use it, e.g. demos, early adopters, support]."],
+  [35.9, "We're now merging the Citrix GUI and a Dash web app into one code base, and I'm building an automated testing framework."],
+  [45.3, "Result: six to eight programming teams use it, and a big bundle takes a few hours instead of a day."],
+  [53.9, "The lesson: in a regulated environment, validation and trust drive adoption as much as the features do."],
+]
+
+export const NOVARTIS_06_CREATIVE: [number, string][] = [
+  [0, "Q: Tell me about a time you had to be creative."],
+  [3, "We received vendor deliveries where we didn't have the underlying data, only the output PDFs, but we still had to check what had changed between deliveries."],
+  [14.1, "Instead of comparing by hand, I built a PDF comparison tool that compares deliveries directly from the documents."],
+  [21.9, "[FILL: impact, e.g. time saved, issues caught]."],
+  [30.3, "My approach is to fix the underlying problem once in a tool, so the team doesn't have to keep working around it."],
+]
+
+export const NOVARTIS_07_LEADERSHIP: [number, string][] = [
+  [0, "Q: Tell me about your leadership experience."],
+  [3, "I haven't had formal direct reports, because UCB's programming track uses Principal grades rather than director titles."],
+  [10.3, "But I've led through influence in a matrix for years."],
+  [14.6, "I led fifteen programmers through the US and PMDA submissions."],
+  [18.9, "On the agentic framework I work with two programmers and a team of ML engineers."],
+  [25.3, "And as an SME for Domino Delta, I help bring other roles along with new technology."],
+  [32.1, "[FILL: one concrete example of motivating or developing someone]."],
+  [40.6, "In a matrix, you lead by making the goal clear, removing blockers, and making people's work visible."],
+  [47.9, "That's the leadership I'd bring, and I'm ready to take on formal people management."],
+]
+
+export const NOVARTIS_08_SETBACK: [number, string][] = [
+  [0, "Q: Tell me about a time something didn't work out."],
+  [3, "On the agentic framework I designed a knowledge-graph blueprint: LLMs extract information into a graph, and a second model checks it."],
+  [12, "Some of the infrastructure I wanted, such as MCP, wasn't available at UCB, and I couldn't present the blueprint outside my team."],
+  [21.4, "So I [FILL: how you adapted, e.g. scoped it down, built a spec-writing agent plus a checking agent within the constraints]."],
+  [30.7, "What I learned is to design for the environment you actually have and show value early, and the mandate follows."],
+]
+
+export const NOVARTIS_09_WEAKNESS: [number, string][] = [
+  [0, "Q: What's a weakness of yours?"],
+  [3, "Of my three languages, R is the weakest."],
+  [6.4, "SAS is my strongest after fourteen years, and I've used Python for five."],
+  [12, "I'm addressing it in practice: I'm building a synthetic SDTM R package with a small team, with tests, and we're preparing an open-source release."],
+]
+
+export const NOVARTIS_10_SALARY: [number, string][] = [
+  [0, "Q: What are your salary expectations?"],
+  [3, "[FILL: your range]."],
+  [7.4, "For me this is mainly about the role and the mandate, and I'm flexible within a fair range for the level."],
+]
+
+export const NOVARTIS_11_QUESTIONS: [number, string][] = [
+  [0, "Q: Do you have any questions for us?"],
+  [3, "What does success look like in this role after the first six to twelve months?"],
+  [10.9, "How is AI enablement split today between the SCE / Domino platform team and the business teams?"],
+  [19.7, "How do you handle validation and GxP for AI tools moving into production?"],
+  [26.8, "What size of team would this role lead or work with, and what's the mandate for building versus buying?"],
+]
+
+/**
  * Finished reels were taken off the tab on 2026-11-22 (his ask): the isometric 5-hold and 3-round programmes and
  * intros, the wall-sit English intro/demo, BePal reel 1 (HU/EN). Their definitions stay in this file; add a line back
  * here to show one again.
  */
 export function reelPrograms(lang: Lang = 'hu'): Program[] {
   return [
+    silentReel("reel-novartis-01-intro", "Novartis interview – practice · 1. Introduce yourself", 100, NOVARTIS_01_INTRO),
+    cueWordsCard("reel-novartis-01-intro-cues", "Novartis interview – practice · 1. Introduce yourself — cue words", 90, "Q: Tell me about yourself.", ["15+ yrs: Quintiles, Grünenthal, UCB", "FDA + PMDA submissions, Japanese paediatric now", "Domino Delta SME, PDF Bundler", "Synthetic SDTM, agentic specs", "MSc AI, PHUSE award, pain point → tool"]),
+    silentReel("reel-novartis-02-why-role", "Novartis interview – practice · 2. Why this position?", 63, NOVARTIS_02_WHY_ROLE),
+    cueWordsCard("reel-novartis-02-why-role-cues", "Novartis interview – practice · 2. Why this position? — cue words", 60, "Q: Why is this role interesting for you?", ["1. Domino, prototype → production", "2. Enablement: adoption, validation, trust", "3. Mandate, small team, economical, private", "Novartis scale + Barcelona hub"]),
+    silentReel("reel-novartis-03-why-move", "Novartis interview – practice · 3. Why Novartis / why leave UCB?", 48, NOVARTIS_03_WHY_MOVE),
+    cueWordsCard("reel-novartis-03-why-move-cues", "Novartis interview – practice · 3. Why Novartis / why leave UCB? — cue words", 45, "Q: Why are you looking to move?", ["Good years, proud of the tools", "Work outgrew the mandate", "AI enablement as the actual job", "Novartis made it a function"]),
+    silentReel("reel-novartis-04-pressure", "Novartis interview – practice · 4. Difficult situation: submission under pressure", 123, NOVARTIS_04_PRESSURE),
+    cueWordsCard("reel-novartis-04-pressure-cues", "Novartis interview – practice · 4. Difficult situation: submission under pressure — cue words", 120, "Q: Tell me about a time you had to handle a difficult situation.", ["S: epilepsy, US + PMDA, 15 programmers", "T: correct, consistent, on time", "A: triage, split, QC, communicate", "R: on time; structure + early QC"]),
+    silentReel("reel-novartis-05-problem", "Novartis interview – practice · 5. Difficult problem: changing an established process", 123, NOVARTIS_05_PROBLEM),
+    cueWordsCard("reel-novartis-05-problem-cues", "Novartis interview – practice · 5. Difficult problem: changing an established process — cue words", 120, "Q: Give an example of a problem you solved.", ["S: Adobe bundling, a full day", "A: PDF Bundler, first on Domino Delta", "Own validation scripts, adoption", "Citrix + Dash merge, test framework", "R: 6–8 teams, hours not a day"]),
+    silentReel("reel-novartis-06-creative", "Novartis interview – practice · 6. Problem without the usual tools", 78, NOVARTIS_06_CREATIVE),
+    cueWordsCard("reel-novartis-06-creative-cues", "Novartis interview – practice · 6. Problem without the usual tools — cue words", 75, "Q: Tell me about a time you had to be creative.", ["Vendor deliveries: only PDFs", "What changed between deliveries?", "PDF comparison tool", "Fix it once in a tool"]),
+    silentReel("reel-novartis-07-leadership", "Novartis interview – practice · 7. Leading without line management", 93, NOVARTIS_07_LEADERSHIP),
+    cueWordsCard("reel-novartis-07-leadership-cues", "Novartis interview – practice · 7. Leading without line management — cue words", 90, "Q: Tell me about your leadership experience.", ["No direct reports: Principal track", "15 programmers, US + PMDA", "Agentic: 2 programmers + ML team", "Clear goal, remove blockers, visible work", "Ready for people management"]),
+    silentReel("reel-novartis-08-setback", "Novartis interview – practice · 8. Setback / when it didn't go your way", 78, NOVARTIS_08_SETBACK),
+    cueWordsCard("reel-novartis-08-setback-cues", "Novartis interview – practice · 8. Setback / when it didn't go your way — cue words", 75, "Q: Tell me about a time something didn't work out.", ["Knowledge-graph blueprint", "No MCP, no wider audience", "Adapted within constraints", "Design for what you have, show value early"]),
+    silentReel("reel-novartis-09-weakness", "Novartis interview – practice · 9. Weakness", 48, NOVARTIS_09_WEAKNESS),
+    cueWordsCard("reel-novartis-09-weakness-cues", "Novartis interview – practice · 9. Weakness — cue words", 45, "Q: What's a weakness of yours?", ["R is the weakest", "SAS 14 yrs, Python 5", "Synthetic SDTM R package, tests", "Open-source release"]),
+    silentReel("reel-novartis-10-salary", "Novartis interview – practice · 10. Salary expectations", 33, NOVARTIS_10_SALARY),
+    cueWordsCard("reel-novartis-10-salary-cues", "Novartis interview – practice · 10. Salary expectations — cue words", 30, "Q: What are your salary expectations?", ["[FILL: your range]", "Role and mandate first", "Flexible, fair for the level"]),
+    silentReel("reel-novartis-11-questions", "Novartis interview – practice · 11. Questions to ask them", 63, NOVARTIS_11_QUESTIONS),
+    cueWordsCard("reel-novartis-11-questions-cues", "Novartis interview – practice · 11. Questions to ask them — cue words", 60, "Q: Do you have any questions for us?", ["Success after 6–12 months?", "AI enablement: SCE/Domino vs business?", "Validation + GxP for AI tools?", "Team size, build vs buy?"]),
     taiChiMorning(lang),
     bodyWaveRetake(),
     reelProgram('reel-tai-chi-intro-en', 'Morning tai chi — intro (English)', 92, TAI_CHI_INTRO_EN),
