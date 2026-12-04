@@ -121,11 +121,14 @@ function Runner({ program, fromLink, t }: RunnerProps) {
             />
           </div>
         ) : (
-          <p className={upcoming ? 'prompterLine upcoming' : 'prompterLine'} aria-live="polite">
+          <p
+            className={['prompterLine', upcoming && 'upcoming', program.promptSize === 'small' && ((current?.text.length ?? 0) > 160 ? 'small long' : 'small')].filter(Boolean).join(' ')}
+            aria-live="polite"
+          >
             {finished ? '' : (current?.text ?? segment?.name ?? '')}
           </p>
         )}
-        <p className="prompterNext">{!finished && next ? `→ ${next.text}` : ''}</p>
+        <p className={program.promptSize === 'small' ? 'prompterNext small' : 'prompterNext'}>{!finished && next ? `→ ${next.text}` : ''}</p>
         <div className="row prompterControls">
           <button onClick={toggle}>{startLabel}</button>
           <button className="ghost" onClick={reset}>{t.reset}</button>

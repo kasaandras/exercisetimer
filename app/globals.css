@@ -450,6 +450,10 @@ h2 { font-size: 17px; font-weight: 620; margin: 30px 0 12px; }
   font-size: clamp(24px, 4.6vw, 78px); line-height: 1.15; font-weight: 750; letter-spacing: -0.01em;
   overflow-wrap: anywhere; min-height: 0; overflow-y: auto; }
 .prompterLine.upcoming { color: var(--muted); }
+/* Long read-aloud sentences (interview practice): smaller, so a whole sentence fits on screen. */
+.prompterLine.small { font-size: clamp(20px, 3vw, 48px); line-height: 1.2; font-weight: 650; }
+.prompterLine.small.long { font-size: clamp(18px, 2.5vw, 40px); }
+.prompterNext.small { font-size: clamp(15px, 1.8vw, 24px); }
 .prompterNext { margin: 8px 0 14px; min-height: 1.3em; flex-shrink: 0; font-size: clamp(17px, 2.5vw, 34px); line-height: 1.25;
   color: var(--muted); border-top: 1px solid var(--edge); padding-top: 8px; }
 .prompterControls { align-items: center; flex-shrink: 0; }

@@ -48,6 +48,8 @@ export type Program = {
   repeatRounds: number
   /** Which cue sounds the session uses; the standard workout set by default. */
   sound?: CuePalette
+  /** Prompter text size: 'small' for long read-aloud sentences, such as interview answers. */
+  promptSize?: 'small'
 }
 
 /** One block laid out on the session timeline, with absolute offsets from t0. */

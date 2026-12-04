@@ -820,6 +820,7 @@ function silentReel(id: string, name: string, seconds: number, lines: [number, s
     name,
     prepSeconds: 0,
     repeatRounds: 1,
+    promptSize: 'small',
     rounds: [
       {
         name,
