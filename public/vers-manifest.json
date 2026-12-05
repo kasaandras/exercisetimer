@@ -1,0 +1,17 @@
+{
+  "name": "Verstanuló",
+  "short_name": "Verstanuló",
+  "description": "Verstanulás soronként, a saját tempódban.",
+  "lang": "hu",
+  "start_url": "/vers/",
+  "scope": "/vers/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0d2a2e",
+  "theme_color": "#0d2a2e",
+  "icons": [
+    { "src": "/vers-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/vers-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/vers-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

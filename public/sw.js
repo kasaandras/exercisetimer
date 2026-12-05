@@ -5,8 +5,8 @@
  *
  * Bump CACHE when the shell changes so old entries are evicted on activate.
  */
-const CACHE = 'cue-timer-v2'
-const SHELL = ['/', '/programs/', '/cues/', '/manifest.json', '/icon-192.png', '/icon-512.png']
+const CACHE = 'cue-timer-v3'
+const SHELL = ['/', '/programs/', '/cues/', '/vers/', '/vers-manifest.json', '/vers-icon-192.png', '/manifest.json', '/icon-192.png', '/icon-512.png']
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

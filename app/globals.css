@@ -462,3 +462,17 @@ h2 { font-size: 17px; font-weight: 620; margin: 30px 0 12px; }
 /* Reels: the script under each reel, with the second each line comes up. */
 .reelLines { list-style: none; padding: 0; margin: 0 0 14px; display: grid; gap: 6px; }
 .reelAt { color: var(--muted); font-variant-numeric: tabular-nums; margin-right: 6px; }
+
+/* ---- Poem learner (/vers): the prompter, with a line counter and step buttons ---- */
+.prompter.vers { height: 100dvh; padding-bottom: max(18px, env(safe-area-inset-bottom)); }
+.vers .prompterName { font-size: clamp(19px, 3.2vw, 36px); line-height: 1.2; }
+.versCount { font-size: clamp(30px, 6vw, 72px); font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1; white-space: nowrap; }
+/* How much of the current line's time has gone. */
+.versBar { flex-shrink: 0; height: 6px; margin-top: 8px; border-radius: 3px; background: var(--edge); overflow: hidden; }
+.versBar i { display: block; height: 100%; background: var(--accent); transform-origin: left; transform: scaleX(0); }
+.versSettings { flex-shrink: 0; margin-top: 12px; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
+/* Verse lines are short, so they can be larger than a prompter sentence, also on a phone. */
+.versLine { font-size: clamp(30px, 7vw, 84px); line-height: 1.2; text-wrap: balance; }
+.versControls { flex-shrink: 0; display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 10px; }
+.versControls button { min-height: 64px; font-size: 18px; padding: 12px 8px; }
+.versFoot { margin-top: 12px; }

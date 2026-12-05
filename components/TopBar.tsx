@@ -11,6 +11,9 @@ export function TopBar() {
   const here = (href: string) =>
     (href === '/' ? pathname === '/' : pathname.startsWith(href)) ? 'page' : undefined
 
+  // The poem learner is a separate app for its own audience: no timer navigation there.
+  if (pathname.startsWith('/vers')) return null
+
   return (
     <header className="topbar">
       <nav aria-label={t.appName}>
