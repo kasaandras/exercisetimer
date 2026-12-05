@@ -2,15 +2,16 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { formatClock } from '@/lib/program'
-import { POEMS, lineSeconds, maskLine, poemScreens, type Help, type Pace } from '@/lib/poems'
+import { POEMS, lineSeconds, maskLine, poemScreens, type Help } from '@/lib/poems'
 
 const SETTINGS_KEY = 'vers.settings'
 
-type Settings = { poemId: string; pace: Pace; help: Help; stanza: number | 'all' }
+type Settings = { poemId: string; speed: number; help: Help; stanza: number | 'all' }
 
-const DEFAULTS: Settings = { poemId: POEMS[0].id, pace: 'medium', help: 'full', stanza: 'all' }
+const DEFAULTS: Settings = { poemId: POEMS[0].id, speed: 1, help: 'full', stanza: 'all' }
 
-const PACES: [Pace, string][] = [['slow', 'Lassú'], ['medium', 'Közepes'], ['fast', 'Gyors']]
+/** The speed dial: 1 is the pace of the first version; higher is faster. */
+const SPEED = { min: 0.5, max: 2, step: 0.1 }
 const HELPS: [Help, string][] = [
   ['full', 'Teljes szöveg'],
   ['initials', 'Szavak kezdőbetűi'],
@@ -44,7 +45,7 @@ export default function VersPage() {
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setSettings({
         poemId: poem.id,
-        pace: PACES.some(([p]) => p === saved.pace) ? saved.pace! : DEFAULTS.pace,
+        speed: typeof saved.speed === 'number' && saved.speed >= SPEED.min && saved.speed <= SPEED.max ? saved.speed : DEFAULTS.speed,
         help: HELPS.some(([h]) => h === saved.help) ? saved.help! : DEFAULTS.help,
         stanza: typeof saved.stanza === 'number' && saved.stanza >= 0 && saved.stanza < poem.stanzas.length ? saved.stanza : 'all',
       })
@@ -57,8 +58,8 @@ export default function VersPage() {
   // Two lines to a screen (his ask 2026-12-05); `lines` holds the screens, `index` the current one.
   const lines = useMemo(() => poemScreens(poem, settings.stanza), [poem, settings.stanza])
   const seconds = useMemo(
-    () => lines.map((screen) => screen.reduce((sum, line) => sum + lineSeconds(line, settings.pace), 0)),
-    [lines, settings.pace],
+    () => lines.map((screen) => screen.reduce((sum, line) => sum + lineSeconds(line) / settings.speed, 0)),
+    [lines, settings.speed],
   )
   const screen = lines[Math.min(index, lines.length - 1)]
   const lineTotal = lines.reduce((sum, s) => sum + s.length, 0)
@@ -77,6 +78,8 @@ export default function VersPage() {
 
   const change = (patch: Partial<Settings>) => {
     const next = { ...settings, ...patch }
+    // Turning the dial mid-screen keeps the same share of the screen's time gone.
+    if (patch.speed !== undefined) held.current *= settings.speed / patch.speed
     setSettings(next)
     try {
       window.localStorage.setItem(SETTINGS_KEY, JSON.stringify(next))
@@ -219,6 +222,22 @@ export default function VersPage() {
         <i ref={bar} />
       </div>
 
+      {/* The speed dial stays up while the lines run, so the pace can be turned as she goes. */}
+      <div className="versSpeed">
+        <label htmlFor="speed">Tempó</label>
+        <input
+          id="speed"
+          type="range"
+          min={SPEED.min}
+          max={SPEED.max}
+          step={SPEED.step}
+          value={settings.speed}
+          onChange={(e) => change({ speed: Number(e.target.value) })}
+          aria-valuetext={`${settings.speed.toFixed(1).replace('.', ',')}-szeres`}
+        />
+        <output htmlFor="speed">{settings.speed.toFixed(1).replace('.', ',')}×</output>
+      </div>
+
       {!running && (
         <div className="fields versSettings">
           {POEMS.length > 1 && (
@@ -241,14 +260,6 @@ export default function VersPage() {
               <option value="all">Egész vers</option>
               {poem.stanzas.map((_, s) => (
                 <option key={s} value={s}>{s + 1}. versszak</option>
-              ))}
-            </select>
-          </div>
-          <div>
-            <label htmlFor="pace">Tempó</label>
-            <select id="pace" value={settings.pace} onChange={(e) => change({ pace: e.target.value as Pace })}>
-              {PACES.map(([value, label]) => (
-                <option key={value} value={value}>{label}</option>
               ))}
             </select>
           </div>

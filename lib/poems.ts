@@ -82,11 +82,10 @@ export function maskLine(text: string, help: Help): string {
   return `${words.slice(0, firstWord + 1).join(' ')} …`
 }
 
-export type Pace = 'slow' | 'medium' | 'fast'
 
 /** Seconds a line stays up: a base plus time per character, and a breath at a stanza's end. */
-export function lineSeconds(line: PoemLine, pace: Pace): number {
-  const [base, perChar] = pace === 'slow' ? [4, 0.12] : pace === 'medium' ? [2.5, 0.09] : [1.5, 0.06]
+export function lineSeconds(line: PoemLine): number {
+  const [base, perChar] = [2.5, 0.09]
   const stanzaEnd = line.lineInStanza === line.stanzaLines - 1 ? 1.5 : 0
   return base + perChar * line.text.length + stanzaEnd
 }

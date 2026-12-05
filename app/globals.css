@@ -470,7 +470,11 @@ h2 { font-size: 17px; font-weight: 620; margin: 30px 0 12px; }
 /* How much of the current line's time has gone. */
 .versBar { flex-shrink: 0; height: 6px; margin-top: 8px; border-radius: 3px; background: var(--edge); overflow: hidden; }
 .versBar i { display: block; height: 100%; background: var(--accent); transform-origin: left; transform: scaleX(0); }
-.versSettings { flex-shrink: 0; margin-top: 12px; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
+.versSpeed { flex-shrink: 0; display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+.versSpeed label { margin: 0; }
+.versSpeed input { flex: 1; min-width: 0; min-height: 48px; margin: 0; accent-color: var(--work); }
+.versSpeed output { min-width: 3.2ch; text-align: right; font-weight: 650; font-variant-numeric: tabular-nums; }
+.versSettings { flex-shrink: 0; margin-top: 4px; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
 /* Verse lines are short, so they can be larger than a prompter sentence, also on a phone. */
 .versLine { font-size: clamp(30px, 7vw, 84px); line-height: 1.2; text-wrap: balance; }
 /* Two lines of the poem on a screen, each starting on its own row. */
