@@ -53,6 +53,20 @@ export function poemLines(poem: Poem, stanza: number | 'all'): PoemLine[] {
   )
 }
 
+/**
+ * The lines as screens of two: lines 1-2, 3-4 and so on within each stanza, so a stanza with
+ * an odd number of lines ends on a screen of one, and no screen runs across a stanza break.
+ */
+export function poemScreens(poem: Poem, stanza: number | 'all'): PoemLine[][] {
+  const screens: PoemLine[][] = []
+  for (const line of poemLines(poem, stanza)) {
+    const last = screens[screens.length - 1]
+    if (last && last.length < 2 && last[0].stanza === line.stanza) last.push(line)
+    else screens.push([line])
+  }
+  return screens
+}
+
 export type Help = 'full' | 'initials' | 'first' | 'hidden'
 
 /** How much of a line is shown: all of it, each word's first letter, the first word, or nothing. */

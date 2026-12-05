@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { formatClock } from '@/lib/program'
-import { POEMS, lineSeconds, maskLine, poemLines, type Help, type Pace } from '@/lib/poems'
+import { POEMS, lineSeconds, maskLine, poemScreens, type Help, type Pace } from '@/lib/poems'
 
 const SETTINGS_KEY = 'vers.settings'
 
@@ -54,9 +54,15 @@ export default function VersPage() {
   }, [])
 
   const poem = POEMS.find((p) => p.id === settings.poemId) ?? POEMS[0]
-  const lines = useMemo(() => poemLines(poem, settings.stanza), [poem, settings.stanza])
-  const seconds = useMemo(() => lines.map((line) => lineSeconds(line, settings.pace)), [lines, settings.pace])
-  const line = lines[Math.min(index, lines.length - 1)]
+  // Two lines to a screen (his ask 2026-12-05); `lines` holds the screens, `index` the current one.
+  const lines = useMemo(() => poemScreens(poem, settings.stanza), [poem, settings.stanza])
+  const seconds = useMemo(
+    () => lines.map((screen) => screen.reduce((sum, line) => sum + lineSeconds(line, settings.pace), 0)),
+    [lines, settings.pace],
+  )
+  const screen = lines[Math.min(index, lines.length - 1)]
+  const lineTotal = lines.reduce((sum, s) => sum + s.length, 0)
+  const lineFrom = lines.slice(0, index).reduce((sum, s) => sum + s.length, 0) + 1
   const duration = seconds[Math.min(index, lines.length - 1)]
 
   const toStart = useCallback(() => {
@@ -82,7 +88,7 @@ export default function VersPage() {
     if (patch.help !== undefined) setRevealed(false)
   }
 
-  /** One line back or forward. Works while running and while paused. */
+  /** One screen back or forward. Works while running and while paused. */
   const step = useCallback(
     (delta: number) => {
       held.current = 0
@@ -206,7 +212,7 @@ export default function VersPage() {
           {poem.author}: {poem.title}
         </span>
         <span className="versCount" role="timer" aria-live="off">
-          {finished ? lines.length : index + 1}/{lines.length}
+          {finished ? lineTotal : screen.length > 1 ? `${lineFrom}–${lineFrom + screen.length - 1}` : lineFrom}/{lineTotal}
         </span>
       </div>
       <div className="versBar" aria-hidden="true">
@@ -258,18 +264,26 @@ export default function VersPage() {
       )}
 
       <p className="prompterLine versLine" aria-live="polite">
-        {finished ? 'Vége a versnek.' : maskLine(line.text, help)}
+        {finished ? (
+          'Vége a versnek.'
+        ) : (
+          <span className="versPair">
+            {screen.map((line) => (
+              <span key={line.text}>{maskLine(line.text, help)}</span>
+            ))}
+          </span>
+        )}
       </p>
       <p className="prompterNext">
-        {!finished && nextLine && settings.help !== 'hidden' ? `→ ${maskLine(nextLine.text, settings.help)}` : ''}
+        {!finished && nextLine && settings.help !== 'hidden' ? `→ ${nextLine.map((line) => maskLine(line.text, settings.help)).join(' / ')}` : ''}
       </p>
 
       <div className="versControls">
-        <button className="ghost" onClick={() => step(-1)} disabled={!finished && index === 0} aria-label="Előző sor">
+        <button className="ghost" onClick={() => step(-1)} disabled={!finished && index === 0} aria-label="Előző sorok">
           ◀ Vissza
         </button>
         <button onClick={toggle}>{startLabel}</button>
-        <button className="ghost" onClick={() => step(1)} disabled={finished} aria-label="Következő sor">
+        <button className="ghost" onClick={() => step(1)} disabled={finished} aria-label="Következő sorok">
           Előre ▶
         </button>
       </div>
@@ -277,11 +291,11 @@ export default function VersPage() {
         <button className="ghost tiny" onClick={toStart} disabled={!begun && !finished}>Elölről</button>
         {settings.help !== 'full' && !finished && (
           <button className="ghost tiny" onClick={() => setRevealed((r) => !r)}>
-            {revealed ? 'Elrejtem' : 'Megnézem a sort'}
+            {revealed ? 'Elrejtem' : 'Megnézem a sorokat'}
           </button>
         )}
         <span className="prompterMeta">
-          {settings.stanza === 'all' && !finished ? `${line.stanza + 1}. versszak · ` : ''}
+          {settings.stanza === 'all' && !finished ? `${screen[0].stanza + 1}. versszak · ` : ''}
           Hátravan: {formatClock(left)}
         </span>
       </div>
