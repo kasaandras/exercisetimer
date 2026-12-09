@@ -807,7 +807,7 @@ export const SERIES3_INTRO_EN: [number, string][] = [
 ]
 
 /**
- * Briv paediatric Japan submission talk, slides 12-15 (2026-12-09): his script word for word ("xxx" placeholders kept).
+ * Briv paediatric Japan submission talk, slides 12-15 (2026-12-09): his script word for word (opening line: "I am András from BDS, Programming.").
  * One card per slide plus the whole talk (a [slide title] line marks each new slide). Timed at 130 words a minute,
  * one sentence per line, 0.8 s pause between paragraphs. No sound: no get-ready, quiet and quiet-ended block.
  */
@@ -831,7 +831,7 @@ function silentReel(id: string, name: string, seconds: number, lines: [number, s
 
 export const BRIV_TALK_FULL: [number, string][] = [
   [0, "[Slide 12: Title slide]"],
-  [2, "I am xxx from xxx."],
+  [2, "I am András from BDS, Programming."],
   [5.1, "Brivaracetam (Briv) for pediatric patients aged 4 years and older in Japan was submitted on 5 Jun this year."],
   [14.7, "The BDS team faced major challenges with PMDA inquiries and inspections on the path to approval, but we are overcoming them as One BDS."],
   [25.8, "Let me briefly share how we tackled them."],
@@ -873,7 +873,7 @@ export const BRIV_TALK_FULL: [number, string][] = [
 ]
 
 export const BRIV_TALK_SLIDE_12: [number, string][] = [
-  [0.5, "I am xxx from xxx."],
+  [0.5, "I am András from BDS, Programming."],
   [3.6, "Brivaracetam (Briv) for pediatric patients aged 4 years and older in Japan was submitted on 5 Jun this year."],
   [13.2, "The BDS team faced major challenges with PMDA inquiries and inspections on the path to approval, but we are overcoming them as One BDS."],
   [24.3, "Let me briefly share how we tackled them."],
