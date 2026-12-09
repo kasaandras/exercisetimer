@@ -50,6 +50,8 @@ export type Program = {
   sound?: CuePalette
   /** Prompter text size: 'small' for long read-aloud sentences, such as interview answers. */
   promptSize?: 'small'
+  /** On the Reels tab, show only the card, not its script line by line. */
+  hideScript?: boolean
 }
 
 /** One block laid out on the session timeline, with absolute offsets from t0. */

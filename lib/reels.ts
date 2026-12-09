@@ -928,11 +928,7 @@ export const BRIV_TALK_SLIDE_15: [number, string][] = [
  */
 export function reelPrograms(lang: Lang = 'hu'): Program[] {
   return [
-    silentReel('reel-briv-talk-full', 'Briv peds talk · Slides 12–15, whole talk', 279, BRIV_TALK_FULL),
-    silentReel('reel-briv-talk-slide-12', "Briv peds talk · Slide 12: Title slide", 31, BRIV_TALK_SLIDE_12),
-    silentReel('reel-briv-talk-slide-13', "Briv peds talk · Slide 13: BRV BDS Team Meets the Moment as One BDS", 88, BRIV_TALK_SLIDE_13),
-    silentReel('reel-briv-talk-slide-14', "Briv peds talk · Slide 14: BRV BDS Team: Behind the Delivery", 116, BRIV_TALK_SLIDE_14),
-    silentReel('reel-briv-talk-slide-15', "Briv peds talk · Slide 15: From Adult Approval to Peds: What We’ve Changed", 41, BRIV_TALK_SLIDE_15),
+    { ...silentReel('reel-briv-talk-full', 'Briv peds talk · Slides 12–15', 279, BRIV_TALK_FULL), hideScript: true },
     wallSit(lang),
   ]
 }

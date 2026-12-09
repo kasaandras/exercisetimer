@@ -22,6 +22,7 @@ export default function ReelsPage() {
           <article className="card" key={program.id}>
             <h3>{program.name}</h3>
             <p className="sub">{t.totalLength(formatClock(totalSeconds(segments)))}</p>
+            {!program.hideScript && (
             <ol className="reelLines">
               {take?.prompt
                 ? take.prompt.map((line) => (
@@ -35,6 +36,7 @@ export default function ReelsPage() {
                     </li>
                   ))}
             </ol>
+            )}
             <div className="row">
               <button
                 onClick={() => {
