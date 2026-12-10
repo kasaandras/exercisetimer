@@ -21,6 +21,8 @@ export type Dict = {
   pause: string
   resume: string
   reset: string
+  back: string
+  forward: string
   sessionComplete: string
   roundOf: (round: number, total: number) => string
   leftInSession: (clock: string) => string
@@ -176,6 +178,8 @@ const en: Dict = {
   pause: 'Pause',
   resume: 'Resume',
   reset: 'Reset',
+  back: '◀ Back',
+  forward: 'Forward ▶',
   sessionComplete: 'Session complete',
   roundOf: (round, total) => `Round ${round} of ${total}`,
   leftInSession: (clock) => `${clock} left in the session`,
@@ -335,6 +339,8 @@ const es: Dict = {
   pause: 'Pausa',
   resume: 'Continuar',
   reset: 'Reiniciar',
+  back: '◀ Atrás',
+  forward: 'Adelante ▶',
   sessionComplete: 'Sesión terminada',
   roundOf: (round, total) => `Ronda ${round} de ${total}`,
   leftInSession: (clock) => `Quedan ${clock} de sesión`,
@@ -494,6 +500,8 @@ const hu: Dict = {
   pause: 'Szünet',
   resume: 'Folytatás',
   reset: 'Alaphelyzet',
+  back: '◀ Vissza',
+  forward: 'Előre ▶',
   sessionComplete: 'Az edzés véget ért',
   roundOf: (round, total) => `${round}. kör a ${total}-ből`,
   leftInSession: (clock) => `Még ${clock} van hátra`,

@@ -122,6 +122,18 @@ export class CueEngine {
     }
   }
 
+  /** Jump to `position`: keeps playing if running, otherwise just moves the paused clock. */
+  seek(position: number): void {
+    const to = Math.min(Math.max(position, 0), this.duration)
+    if (this.state === 'running') {
+      this.playFrom(to)
+      return
+    }
+    this.cancelScheduled()
+    this.heldPosition = to
+    if (this.state === 'finished' || this.state === 'interrupted') this.setState('paused')
+  }
+
   pause(): void {
     if (this.state !== 'running') return
     this.heldPosition = this.position

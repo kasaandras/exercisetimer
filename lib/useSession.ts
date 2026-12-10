@@ -168,9 +168,32 @@ export function useSession(program: Program, prepLabel: string) {
     engineRef.current?.reset()
   }, [])
 
+  /* Back / forward: one prompter line at a time, or one block at a time when there are no lines. */
+  const stops = useMemo(() => {
+    const lines = segments.flatMap((s) => (s.prompt ?? []).map((l) => s.startsAt + l.at))
+    const points = lines.length ? lines : segments.map((s) => s.startsAt)
+    return [...new Set([0, ...points])].sort((a, b) => a - b)
+  }, [segments])
+
+  const step = useCallback(
+    (direction: 1 | -1) => {
+      const engine = engineRef.current
+      if (!engine) return
+      const position = engine.position
+      let index = 0
+      stops.forEach((at, i) => {
+        if (at <= position + 0.5) index = i
+      })
+      const target = stops[Math.min(Math.max(index + direction, 0), stops.length - 1)]
+      if (direction === 1 && target <= position + 0.5) return
+      engine.seek(target)
+    },
+    [stops],
+  )
+
   const preview = useCallback((cue: Parameters<CueEngine['preview']>[0]) => {
     engineRef.current?.preview(cue)
   }, [])
 
-  return { view, segments, events, duration, toggle, reset, preview }
+  return { view, segments, events, duration, toggle, reset, step, preview }
 }

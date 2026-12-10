@@ -37,7 +37,7 @@ type RunnerProps = {
 }
 
 function Runner({ program, fromLink, t }: RunnerProps) {
-  const { view, segments, toggle, reset } = useSession(program, t.getReady)
+  const { view, segments, toggle, reset, step } = useSession(program, t.getReady)
   const { state, segment, nextSegment, remaining, remainingTotal, litPips } = view
 
   const finished = state === 'finished'
@@ -75,10 +75,12 @@ function Runner({ program, fromLink, t }: RunnerProps) {
         toggle()
       }
       if (e.key === 'r' || e.key === 'R') reset()
+      if (e.key === 'ArrowLeft') step(-1)
+      if (e.key === 'ArrowRight') step(1)
     }
     document.addEventListener('keydown', onKey)
     return () => document.removeEventListener('keydown', onKey)
-  }, [toggle, reset])
+  }, [toggle, reset, step])
 
   const startLabel =
     state === 'running' ? t.pause : state === 'paused' || state === 'interrupted' ? t.resume : t.start
@@ -130,7 +132,9 @@ function Runner({ program, fromLink, t }: RunnerProps) {
         )}
         <p className={program.promptSize === 'small' ? 'prompterNext small' : 'prompterNext'}>{!finished && next ? `→ ${next.text}` : ''}</p>
         <div className="row prompterControls">
+          <button className="ghost" onClick={() => step(-1)}>{t.back}</button>
           <button onClick={toggle}>{startLabel}</button>
+          <button className="ghost" onClick={() => step(1)}>{t.forward}</button>
           <button className="ghost" onClick={reset}>{t.reset}</button>
           <span className="prompterMeta">{t.leftInSession(formatClock(finished ? 0 : remainingTotal))}</span>
         </div>
@@ -215,7 +219,9 @@ function Runner({ program, fromLink, t }: RunnerProps) {
       </div>
 
       <div className="row">
-        <button onClick={toggle}>{startLabel}</button>
+        <button className="ghost" onClick={() => step(-1)}>{t.back}</button>
+          <button onClick={toggle}>{startLabel}</button>
+          <button className="ghost" onClick={() => step(1)}>{t.forward}</button>
         <button className="ghost" onClick={reset}>{t.reset}</button>
       </div>
 
