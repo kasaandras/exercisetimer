@@ -327,6 +327,37 @@ export function examplePrograms(t: Dict): Program[] {
       ],
     },
     {
+      id: 'example-weights-cardio-2',
+      name: t.exampleWeightsCardio2,
+      prepSeconds: 10,
+      repeatRounds: 5,
+      rounds: [
+        {
+          name: t.roundCircuit,
+          // 40 s on, 20 s off, seven moves, dumbbells and a step. Chest press
+          // and bridge sit together so he gets down on the floor once per
+          // round. Five rounds, 36:30 with the countdown; the last long rest
+          // is trimmed by expandProgram.
+          blocks: [
+            block('w2-stepup', t.blockStepUp, 40),
+            block('w2-rest1', t.blockBreak, 20, 'rest'),
+            block('w2-pushpress', t.blockPushPress, 40),
+            block('w2-rest2', t.blockBreak, 20, 'rest'),
+            block('w2-jacks', t.blockJumpingJacks, 40),
+            block('w2-rest3', t.blockBreak, 20, 'rest'),
+            block('w2-chestpress', t.blockChestPress, 40),
+            block('w2-rest4', t.blockBreak, 20, 'rest'),
+            block('w2-bridge', t.blockBridge, 40),
+            block('w2-rest5', t.blockBreak, 20, 'rest'),
+            block('w2-extension', t.blockOverheadExtension, 40),
+            block('w2-rest6', t.blockBreak, 20, 'rest'),
+            block('w2-curl', t.blockBicepCurl, 40),
+            block('w2-longrest', t.blockLongRest, 45, 'rest'),
+          ],
+        },
+      ],
+    },
+    {
       id: 'example-qigong',
       name: t.exampleQigong,
       prepSeconds: 10,

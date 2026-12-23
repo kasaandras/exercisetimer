@@ -139,6 +139,8 @@ export type Dict = {
   blockJumpingJacks: string
   blockBurpee: string
   blockChestPress: string
+  exampleWeightsCardio2: string
+  blockStepUp: string
   exampleQigong: string
   blockLymphaticHops: string
   blockBodyWaves: string
@@ -300,6 +302,8 @@ const en: Dict = {
   blockJumpingJacks: 'Jumping jacks',
   blockBurpee: 'Burpee',
   blockChestPress: 'Chest press',
+  exampleWeightsCardio2: 'Weights and cardio 2, 36 min',
+  blockStepUp: 'Step-ups',
   exampleQigong: 'Qigong morning warm-up, 12 min',
   blockLymphaticHops: 'Lymphatic hops',
   blockBodyWaves: 'Body waves',
@@ -461,6 +465,8 @@ const es: Dict = {
   blockJumpingJacks: 'Saltos de tijera',
   blockBurpee: 'Burpee',
   blockChestPress: 'Press de pecho',
+  exampleWeightsCardio2: 'Pesas y cardio 2, 36 min',
+  blockStepUp: 'Subidas al escalón',
   exampleQigong: 'Calentamiento matutino qigong, 12 min',
   blockLymphaticHops: 'Saltitos linfáticos',
   blockBodyWaves: 'Ondas corporales',
@@ -622,6 +628,8 @@ const hu: Dict = {
   blockJumpingJacks: 'Terpeszugrás',
   blockBurpee: 'Burpee',
   blockChestPress: 'Mellnyomás',
+  exampleWeightsCardio2: 'Súlyzós kardió 2, 36 perc',
+  blockStepUp: 'Fellépés',
   exampleQigong: 'Reggeli qigong bemelegítés, 12 perc',
   blockLymphaticHops: 'Nyirokmozgató szökdelés',
   blockBodyWaves: 'Egész test hullám',
